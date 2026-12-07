@@ -1,5 +1,10 @@
 ## Unreleased
 
+## 10.0.0 (TBD)
+
+* feat: update rio-tiler requirement to `>=8.0,<11.0`
+* remove support for `MultiBandReader` in backends
+
 ## 9.2.0 (2026-06-18)
 
 * feat: switch to httpx2
@@ -65,6 +70,7 @@
         name: Optional[str] = None
         quadkeys: List[str] = []
         tilematrixset: Optional[str] = None
+
 
     # now
     class Info(BaseModel):

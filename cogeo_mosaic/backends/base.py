@@ -14,7 +14,7 @@ from morecantile import Tile, TileMatrixSet
 from rasterio.crs import CRS
 from rasterio.warp import transform, transform_bounds
 from rio_tiler.constants import WEB_MERCATOR_TMS
-from rio_tiler.io import BaseReader, MultiBandReader, MultiBaseReader, Reader
+from rio_tiler.io import BaseReader, MultiBaseReader, Reader
 from rio_tiler.mosaic.backend import BaseBackend
 from rio_tiler.types import BBox
 from rio_tiler.utils import CRS_to_uri
@@ -56,9 +56,7 @@ class MosaicJSONBackend(BaseBackend):
     minzoom: int = attr.ib(default=None)
     maxzoom: int = attr.ib(default=None)
 
-    reader: type[BaseReader] | type[MultiBaseReader] | type[MultiBandReader] = attr.ib(
-        default=Reader
-    )
+    reader: type[BaseReader] | type[MultiBaseReader] = attr.ib(default=Reader)
     reader_options: dict = attr.ib(factory=dict)
 
     bounds: BBox = attr.ib(init=False)
