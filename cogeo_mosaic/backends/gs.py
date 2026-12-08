@@ -35,9 +35,9 @@ class GCSBackend(MosaicJSONBackend):
 
     def __attrs_post_init__(self):
         """Post Init: parse path and create client."""
-        assert (
-            gcp_session is not None
-        ), "'google-cloud-storage' must be installed to use GCSBackend"
+        assert gcp_session is not None, (
+            "'google-cloud-storage' must be installed to use GCSBackend"
+        )
 
         parsed = urlparse(self.input)
         self.bucket = parsed.netloc

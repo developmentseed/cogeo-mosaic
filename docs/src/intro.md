@@ -103,7 +103,9 @@ with S3Backend("s3://mybucket/amosaic.json") as mosaic:
 from cogeo_mosaic.backends import MosaicBackend
 
 with MosaicBackend("s3://mybucket/amosaic.json") as mosaic:
-    assets: List[str] = mosaic.assets_for_tile(1, 2, 3) # get assets for morecantile.Tile(1, 2, 3)
+    assets: List[str] = mosaic.assets_for_tile(
+        1, 2, 3
+    )  # get assets for morecantile.Tile(1, 2, 3)
 ```
 
 !!! Important
@@ -131,7 +133,7 @@ from cogeo_mosaic.backends import MosaicBackend
 mosaicdata = MosaicJSON.from_urls(["1.tif", "2.tif"])
 
 with MosaicBackend("s3://mybucket/amosaic.json", mosaic_def=mosaicdata) as mosaic:
-    mosaic.write() # trigger upload to S3
+    mosaic.write()  # trigger upload to S3
 ```
 
 #### Update a Mosaic
@@ -141,8 +143,8 @@ from cogeo_mosaic.utils import get_footprints
 from cogeo_mosaic.backends import MosaicBackend
 
 with MosaicBackend("s3://mybucket/amosaic.json") as mosaic:
-    features = get_footprints(["3.tif"]) # Get footprint
-    mosaic.update(features) # Update mosaicJSON and upload to S3
+    features = get_footprints(["3.tif"])  # Get footprint
+    mosaic.update(features)  # Update mosaicJSON and upload to S3
 ```
 
 ### In Memory Mosaic

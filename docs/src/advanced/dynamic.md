@@ -61,9 +61,7 @@ class DynamicStacBackend(MosaicJSONBaseBackend):
     reader: Type[BaseReader] = attr.ib(default=STACReader)
     reader_options: Dict = attr.ib(factory=dict)
 
-    bounds: Tuple[float, float, float, float] = attr.ib(
-        default=(-180, -90, 180, 90)
-    )
+    bounds: Tuple[float, float, float, float] = attr.ib(default=(-180, -90, 180, 90))
     crs: CRS = attr.ib(default=WGS84_CRS)
 
     # STAC API related options
@@ -79,7 +77,7 @@ class DynamicStacBackend(MosaicJSONBaseBackend):
         """Post Init."""
         self.minzoom = self.minzoom if self.minzoom is not None else self.tms.minzoom
         self.maxzoom = self.maxzoom if self.maxzoom is not None else self.tms.maxzoom
-        
+
         # Construct a FAKE/Empty mosaicJSON
         # mosaic_def has to be defined. As we do for the DynamoDB and SQLite backend
         self.mosaic_def = MosaicJSON(
@@ -88,7 +86,7 @@ class DynamicStacBackend(MosaicJSONBaseBackend):
             bounds=self.bounds,
             minzoom=self.minzoom,
             maxzoom=self.maxzoom,
-            tiles={}  # we set `tiles` to an empty list.
+            tiles={},  # we set `tiles` to an empty list.
         )
 
     def write(self, overwrite: bool = True):

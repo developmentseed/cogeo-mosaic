@@ -38,9 +38,9 @@ class ABSBackend(MosaicJSONBackend):
 
     def __attrs_post_init__(self):
         """Post Init: parse path and create client."""
-        assert (
-            HttpResponseError is not None
-        ), "'azure-identity' and 'azure-storage-blob' must be installed to use ABSBackend"
+        assert HttpResponseError is not None, (
+            "'azure-identity' and 'azure-storage-blob' must be installed to use ABSBackend"
+        )
 
         az_credentials = DefaultAzureCredential()
 
