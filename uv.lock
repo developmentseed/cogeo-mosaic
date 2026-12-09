@@ -3088,7 +3088,7 @@ wheels = [
 
 [[package]]
 name = "rio-tiler"
-version = "10.0.0b3"
+version = "10.0.0b4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "affine" },
@@ -3104,9 +3104,9 @@ dependencies = [
     { name = "rasterio" },
     { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d8/fb/d2012a0fa4d932477ad991f8a87b429222fe0bd2da98b81a6f9c53c68027/rio_tiler-10.0.0b3.tar.gz", hash = "sha256:3deef319d952e8a304e78b37ddf4b7fe1310a0796f9dfa938ef1684ee5131eb9", size = 240816, upload-time = "2026-12-07T20:05:43.906Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c9/a1/417606910bcda10199d4dba278f10acd4fe18204c8974d0b666188dd066b/rio_tiler-10.0.0b4.tar.gz", hash = "sha256:f888c327b8ce2d54b0ea6f1c3c9a18a1736edd7334a746730d07b7ba8d316d36", size = 241590, upload-time = "2026-12-09T08:50:07.85Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/63/7a/8924b02f591b5e4b89122c7c206b6f4f2904b2ad29e703af4008ab99ae0d/rio_tiler-10.0.0b3-py3-none-any.whl", hash = "sha256:72fb84427cbe905c962922cec31fc882bedb6d0e0f409023b08f442e82bc6b7a", size = 340445, upload-time = "2026-12-07T20:05:42.431Z" },
+    { url = "https://files.pythonhosted.org/packages/b0/49/6e133d3d4beb5dd70a831de19ff84885b0eb48997016c62a7d8ea83ff760/rio_tiler-10.0.0b4-py3-none-any.whl", hash = "sha256:085984fac6e5f4de38eecbff0f2e551cf938beecd69d01b1787d862d3ba2b8e0", size = 341323, upload-time = "2026-12-09T08:50:06.162Z" },
 ]
 
 [[package]]

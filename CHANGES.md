@@ -3,7 +3,8 @@
 ## 10.0.0 (TBD)
 
 * feat: update rio-tiler requirement to `>=8.0,<11.0`
-* remove support for `MultiBandReader` in backends
+* **breaking** remove support for `MultiBandReader` in backends
+* **breaking** remove python 3.11 support 
 
 ## 9.2.0 (2026-06-18)
 
