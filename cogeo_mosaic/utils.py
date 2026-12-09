@@ -64,8 +64,13 @@ def get_dataset_info(
             "properties": {
                 "path": src_path,
                 "bounds": bounds,
-                "minzoom": src.minzoom,
-                "maxzoom": src.maxzoom,
+                # rio-tiler>=10 deprecates `.minzoom/.maxzoom` in favor of methods
+                "minzoom": (
+                    src.get_minzoom() if hasattr(src, "get_minzoom") else src.minzoom
+                ),
+                "maxzoom": (
+                    src.get_maxzoom() if hasattr(src, "get_maxzoom") else src.maxzoom
+                ),
                 "datatype": src.dataset.meta["dtype"],
             },
             "type": "Feature",

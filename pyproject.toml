@@ -1,7 +1,7 @@
 [project]
 name = "cogeo-mosaic"
 description = 'CLI and Backends to work with MosaicJSON.'
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = {file = "LICENSE"}
 authors = [
   { name = "Vincent Sarago", email = "vincent@developmentseed.com" },
@@ -13,7 +13,6 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
@@ -23,7 +22,7 @@ dynamic = ["version", "readme"]
 dependencies = [
   "attrs",
   "morecantile>=7.0",
-  "rio-tiler>=8.0,<10.0",
+  "rio-tiler>=8.0,<11.0",
   "shapely>=2.0,<3.0",
   "pydantic~=2.0",
   "pydantic-settings~=2.0",
@@ -56,6 +55,7 @@ dev = [
   "boto3",
   "pre-commit",
   "bump-my-version>=1.2.4",
+  "cogeo-mosaic[aws,az,gcp]"
 ]
 docs = [
     "mkdocs", 
@@ -155,6 +155,7 @@ max-complexity = 14
 
 [tool.ruff.lint.extend-per-file-ignores]
 "tests/*.py" = ["D1"]
+"docs/*.ipynb" = ["D1"]
 
 [tool.bumpversion]
 current_version = "9.2.0"

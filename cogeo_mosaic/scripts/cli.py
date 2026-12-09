@@ -408,31 +408,31 @@ def info(input, to_json, tms):
     else:
         sep = 25
         click.echo(
-            f"""{click.style('File:', bold=True)} {_info['Path']}
-{click.style('Backend:', bold=True)} {_info['Backend']}
-{click.style('File Size:', bold=True)} {_info['File Size']}
-{click.style('Compressed:', bold=True)} {_info['Compressed']}
+            f"""{click.style("File:", bold=True)} {_info["Path"]}
+{click.style("Backend:", bold=True)} {_info["Backend"]}
+{click.style("File Size:", bold=True)} {_info["File Size"]}
+{click.style("Compressed:", bold=True)} {_info["Compressed"]}
 
-{click.style('Profile', bold=True)}
-    {click.style("MosaicJSON:", bold=True):<{sep}} {profile['MosaicJSON']}
-    {click.style("Version:", bold=True):<{sep}} {profile['Version']}
-    {click.style("Name:", bold=True):<{sep}} {profile['Name']}
-    {click.style("Description:", bold=True):<{sep}} {profile['Description']}
-    {click.style("Attribution:", bold=True):<{sep}} {profile['Attribution']}
+{click.style("Profile", bold=True)}
+    {click.style("MosaicJSON:", bold=True):<{sep}} {profile["MosaicJSON"]}
+    {click.style("Version:", bold=True):<{sep}} {profile["Version"]}
+    {click.style("Name:", bold=True):<{sep}} {profile["Name"]}
+    {click.style("Description:", bold=True):<{sep}} {profile["Description"]}
+    {click.style("Attribution:", bold=True):<{sep}} {profile["Attribution"]}
 
-{click.style('Geo', bold=True)}
-    {click.style("TileMatrixSet:", bold=True):<{sep}} {geo['TileMatrixSet']}
-    {click.style("BoundingBox:", bold=True):<{sep}} {geo['BoundingBox']}
-    {click.style("Center:", bold=True):<{sep}} {geo['Center']}
-    {click.style("Min Zoom:", bold=True):<{sep}} {geo['Min Zoom']}
-    {click.style("Max Zoom:", bold=True):<{sep}} {geo['Max Zoom']}
-    {click.style("QuadKey Zoom:", bold=True):<{sep}} {geo['QuadKey Zoom']}
+{click.style("Geo", bold=True)}
+    {click.style("TileMatrixSet:", bold=True):<{sep}} {geo["TileMatrixSet"]}
+    {click.style("BoundingBox:", bold=True):<{sep}} {geo["BoundingBox"]}
+    {click.style("Center:", bold=True):<{sep}} {geo["Center"]}
+    {click.style("Min Zoom:", bold=True):<{sep}} {geo["Min Zoom"]}
+    {click.style("Max Zoom:", bold=True):<{sep}} {geo["Max Zoom"]}
+    {click.style("QuadKey Zoom:", bold=True):<{sep}} {geo["QuadKey Zoom"]}
 
-{click.style('Tiles', bold=True)}
-    {click.style("Nb Tiles:", bold=True):<{sep}} {tiles.get('Nb Tiles')}
-    {click.style("Min Files:", bold=True):<{sep}} {tiles.get('Min Files')}
-    {click.style("Max Files:", bold=True):<{sep}} {tiles.get('Max Files')}
-    {click.style("Mean Files:", bold=True):<{sep}} {tiles.get('Mean Files')}"""
+{click.style("Tiles", bold=True)}
+    {click.style("Nb Tiles:", bold=True):<{sep}} {tiles.get("Nb Tiles")}
+    {click.style("Min Files:", bold=True):<{sep}} {tiles.get("Min Files")}
+    {click.style("Max Files:", bold=True):<{sep}} {tiles.get("Max Files")}
+    {click.style("Mean Files:", bold=True):<{sep}} {tiles.get("Mean Files")}"""
         )
 
 

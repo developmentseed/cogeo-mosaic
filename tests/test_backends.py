@@ -12,7 +12,6 @@ import boto3
 import morecantile
 import numpy
 import pytest
-from click.testing import CliRunner
 from httpx2 import HTTPStatusError, RequestError
 from pydantic import ValidationError
 from rio_tiler.errors import PointOutsideBounds
@@ -52,7 +51,7 @@ with open(mosaic_json, "r") as f:
     mosaic_content = json.loads(f.read())
 
 
-def test_file_backend():
+def test_file_backend(tmp_path):
     """Test File backend."""
     with MosaicBackend(mosaic_gz) as mosaic:
         assert mosaic._backend_name == "File"
@@ -118,51 +117,53 @@ def test_file_backend():
         with MosaicBackend("afile.json", mosaic_def={}):
             pass
 
-    runner = CliRunner()
-    with runner.isolated_filesystem():
-        with MosaicBackend("mosaic.json", mosaic_def=mosaic_content) as mosaic:
+    mosaic_path = str(tmp_path / "mosaic.json")
+    mosaic_path_gz = str(tmp_path / "mosaic.json.gz")
+    umosaic_path_gz = str(tmp_path / "umosaic.json.gz")
+
+    with MosaicBackend(mosaic_path, mosaic_def=mosaic_content) as mosaic:
+        mosaic.write()
+        assert mosaic.minzoom == mosaic_content["minzoom"]
+
+        with open(mosaic_path) as f:
+            m = json.loads(f.read())
+            assert m["quadkey_zoom"] == 7
+        with pytest.raises(MosaicExistsError):
             mosaic.write()
-            assert mosaic.minzoom == mosaic_content["minzoom"]
+        mosaic.write(overwrite=True)
 
-            with open("mosaic.json") as f:
-                m = json.loads(f.read())
-                assert m["quadkey_zoom"] == 7
-            with pytest.raises(MosaicExistsError):
-                mosaic.write()
-            mosaic.write(overwrite=True)
+    with MosaicBackend(mosaic_path_gz, mosaic_def=mosaic_content) as mosaic:
+        mosaic.write()
+        with open(mosaic_path_gz, "rb") as f:
+            m = json.loads(_decompress_gz(f.read()))
+            assert m["quadkey_zoom"] == 7
 
-        with MosaicBackend("mosaic.json.gz", mosaic_def=mosaic_content) as mosaic:
-            mosaic.write()
-            with open("mosaic.json.gz", "rb") as f:
-                m = json.loads(_decompress_gz(f.read()))
-                assert m["quadkey_zoom"] == 7
+    mosaic_oneasset = MosaicJSON.from_urls([asset1], quiet=True)
 
-        mosaic_oneasset = MosaicJSON.from_urls([asset1], quiet=True)
+    with MosaicBackend(umosaic_path_gz, mosaic_def=mosaic_oneasset) as mosaic:
+        mosaic.write()
+        assert len(mosaic.get_assets(150, 182, 9)) == 1
 
-        with MosaicBackend("umosaic.json.gz", mosaic_def=mosaic_oneasset) as mosaic:
-            mosaic.write()
-            assert len(mosaic.get_assets(150, 182, 9)) == 1
+    with MosaicBackend(umosaic_path_gz) as mosaic:
+        features = get_footprints([asset2], quiet=True)
+        mosaic.update(features)
+        assets = mosaic.get_assets(150, 182, 9)
+        assert len(assets) == 2
+        assert assets[0] == asset2
+        assert assets[1] == asset1
 
-        with MosaicBackend("umosaic.json.gz") as mosaic:
-            features = get_footprints([asset2], quiet=True)
-            mosaic.update(features)
-            assets = mosaic.get_assets(150, 182, 9)
-            assert len(assets) == 2
-            assert assets[0] == asset2
-            assert assets[1] == asset1
-
-        with MosaicBackend("umosaic.json.gz") as mosaic:
-            tile = morecantile.Tile(150, 182, 9)
-            assert mosaic.find_quadkeys(tile, 8) == ["03023033"]
-            assert mosaic.find_quadkeys(tile, 9) == ["030230330"]
-            assert sorted(mosaic.find_quadkeys(tile, 10)) == sorted(
-                [
-                    "0302303300",
-                    "0302303301",
-                    "0302303303",
-                    "0302303302",
-                ]
-            )
+    with MosaicBackend(umosaic_path_gz) as mosaic:
+        tile = morecantile.Tile(150, 182, 9)
+        assert mosaic.find_quadkeys(tile, 8) == ["03023033"]
+        assert mosaic.find_quadkeys(tile, 9) == ["030230330"]
+        assert sorted(mosaic.find_quadkeys(tile, 10)) == sorted(
+            [
+                "0302303300",
+                "0302303301",
+                "0302303303",
+                "0302303302",
+            ]
+        )
 
     with MosaicBackend(mosaic_gz) as mosaic:
         tile = mosaic.tms.tile(

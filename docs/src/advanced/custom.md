@@ -130,7 +130,7 @@ def update(
 
     # Update bounds, center and version of the updated mosaic
     bounds = bbox_union(new_mosaic.bounds, self.mosaic_def.bounds)
-    self.mosaic_def._increase_version() # Increate mosaicjson document version
+    self.mosaic_def._increase_version()  # Increate mosaicjson document version
     self.mosaic_def.bounds = bounds
     self.mosaic_def.center = (
         (bounds[0] + bounds[2]) / 2,
@@ -151,8 +151,8 @@ Sometime you'll will want to do more advanced filtering/sorting with the newly d
 from cogeo_mosaic.backends.s3 import S3Backend
 import morecantile
 
-class CustomS3Backend(S3Backend):
 
+class CustomS3Backend(S3Backend):
     _backend_name = "Custom AWS S3"
 
     def update(
@@ -172,7 +172,9 @@ class CustomS3Backend(S3Backend):
             **kwargs,
         )
 
-        mosaic_tms = self.mosaic_def.tilematrixset or morecantile.tms.get("WebMercatorQuad")
+        mosaic_tms = self.mosaic_def.tilematrixset or morecantile.tms.get(
+            "WebMercatorQuad"
+        )
         for quadkey, new_assets in new_mosaic.tiles.items():
             tile = mosaic_tms.quadkey_to_tile(quadkey)
             assets = self.tile(*tile)
@@ -181,7 +183,7 @@ class CustomS3Backend(S3Backend):
             self.mosaic_def.tiles[quadkey] = assets[:maximum_items_per_tile]
 
         bounds = bbox_union(new_mosaic.bounds, self.mosaic_def.bounds)
-        self.mosaic_def._increase_version() # Increate mosaicjson document version
+        self.mosaic_def._increase_version()  # Increate mosaicjson document version
         self.mosaic_def.bounds = bounds
         self.mosaic_def.center = (
             (bounds[0] + bounds[2]) / 2,

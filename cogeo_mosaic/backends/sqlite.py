@@ -61,9 +61,9 @@ class SQLiteBackend(MosaicJSONBackend):
         uri_path = parsed.path[1:]  # remove `/` on the left
 
         self.mosaic_name = uri_path.split(":")[-1]
-        assert (
-            not self.mosaic_name == self._metadata_table
-        ), f"'{self._metadata_table}' is a reserved table name."
+        assert not self.mosaic_name == self._metadata_table, (
+            f"'{self._metadata_table}' is a reserved table name."
+        )
 
         self.db_path = uri_path.replace(f":{self.mosaic_name}", "")
 
@@ -224,9 +224,9 @@ class SQLiteBackend(MosaicJSONBackend):
         logger.debug(f"Checking {self.db_path} version ...")
         with self.db:
             r = self.db.execute("PRAGMA user_version;").fetchone()
-            assert (
-                r[0] == MOSAIC_JSON_VERSION
-            ), f"{self.db_path} is not compatible with this Backend version ({cogeo_mosaic_version})"
+            assert r[0] == MOSAIC_JSON_VERSION, (
+                f"{self.db_path} is not compatible with this Backend version ({cogeo_mosaic_version})"
+            )
 
         logger.debug(f"Updating {self.mosaic_name}...")
 

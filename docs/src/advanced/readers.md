@@ -22,10 +22,10 @@ with MosaicBackend(None, mosaid_def=mosaic_definition, reader=COGReader) as mosa
 
 # By default the STACbackend will store the Item url as assets, but STACReader (default reader) will know how to read them.
 with MosaicBackend(
-  "stac+https://my-stac.api/search",
-  query={"collections": ["satellite"]},  # required
-  minzoom=7,  # required
-  maxzoom=12,  # required
+    "stac+https://my-stac.api/search",
+    query={"collections": ["satellite"]},  # required
+    minzoom=7,  # required
+    maxzoom=12,  # required
 ) as mosaic:
     img, assets_used = mosaic.tile(1, 1, 1, assets="red")
 ```
@@ -37,14 +37,15 @@ Let's use a custom accessor to save some specific assets url in the mosaic
 def accessor(item):
     return feature["assets"]["visual"]["href"]
 
+
 # The accessor will set the mosaic assets as a list of COG url so we can use the COGReader instead of the STACReader
 with MosaicBackend(
-  "stac+https://my-stac.api/search",
-  query={"collections": ["satellite"]},  # required
-  minzoom=7,  # required
-  maxzoom=12,  # required
-  reader=COGReader,
-  mosaic_options={"accessor": accessor},
+    "stac+https://my-stac.api/search",
+    query={"collections": ["satellite"]},  # required
+    minzoom=7,  # required
+    maxzoom=12,  # required
+    reader=COGReader,
+    mosaic_options={"accessor": accessor},
 ) as mosaic:
     img, assets_used = mosaic.tile(1, 1, 1)
 ```

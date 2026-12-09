@@ -12,6 +12,7 @@ Pydantic model enforce the mosaicjson specification for the whole project by val
 ```python
 from pydantic import BaseModel
 
+
 class MosaicJSON(BaseModel):
     """
     MosaicJSON model.
@@ -89,13 +90,13 @@ The `MosaicJSON` class comes also with helper functions:
 - **MosaicJSON._create_mosaic** (semi-private): Low level mosaic creation methods used by public methods (`from_urls` and `from_features`).
 
 ```python
-#V2
+# V2
 from cogeo_mosaic.utils import create_mosaic
 
 mosaic_definition: Dict = create_mosaic(dataset)
 
 
-#V3
+# V3
 from cogeo_mosaic.mosaic import MosaicJSON
 
 mosaic_definition: MosaicJSON = MosaicJSON.from_urls(dataset)
@@ -117,6 +118,7 @@ from cogeo_mosaic.utils import (
     fetch_and_find_assets,
     fetch_and_find_assets_point,
 )
+
 mosaic_definition = fetch_mosaic_definition(url)
 assets = fetch_and_find_assets(url, x, y, z)
 assets = fetch_and_find_assets_point(url, lng, lat)
@@ -127,18 +129,18 @@ from cogeo_mosaic.backends import MosaicBackend
 
 with MosaicBackend(url) as mosaic:
     mosaic_definition = mosaic.mosaic_def
-    assets = mosaic.tile(x, y, z)    # LRU cache
+    assets = mosaic.tile(x, y, z)  # LRU cache
     assets = mosaic.point(lng, lat)  # LRU cache
 ```
 
 #### Write
 ```python
-
-#V2
+# V2
 from cogeo_mosaic.utils import create_mosaic
 from boto3.session import Session as boto3_session
 
 mosaic_definition = create_mosaic(dataset)
+
 
 def _compress_gz_json(data):
     gzip_compress = zlib.compressobj(9, zlib.DEFLATED, zlib.MAX_WBITS | 16)
@@ -146,6 +148,7 @@ def _compress_gz_json(data):
     return (
         gzip_compress.compress(json.dumps(data).encode("utf-8")) + gzip_compress.flush()
     )
+
 
 session = boto3_session()
 client = session.client("s3")
@@ -155,7 +158,7 @@ client.put_object(
     Body=_compress_gz_json(mosaic_definition),
 )
 
-#V3
+# V3
 from cogeo_mosaic.mosaic import MosaicJSON
 
 mosaic_definition = MosaicJSON.from_urls(dataset)

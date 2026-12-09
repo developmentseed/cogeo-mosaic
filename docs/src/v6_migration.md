@@ -11,7 +11,6 @@ If updating a previous mosaic file, a warning should be printed.
 Following specification `0.0.3`, we can now create Mosaics using other TileMatrixSet than the default `WebMercatorQuad`.
 
 ```python
-
 import morecantile
 from cogeo_mosaic.mosaic import MosaicJSON
 

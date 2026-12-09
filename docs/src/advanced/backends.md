@@ -65,7 +65,9 @@ with MosaicBackend("amosaic.json.gz") as mosaic:
 with MosaicBackend("https://mosaic.com/amosaic.json.gz") as mosaic:
     assert isinstance(mosaic, cogeo_mosaic.backends.web.HttpBackend)
 
-with MosaicBackend("stac+https://my-stac.api/search", {"collections": ["satellite"]}, 10, 12) as mosaic:
+with MosaicBackend(
+    "stac+https://my-stac.api/search", {"collections": ["satellite"]}, 10, 12
+) as mosaic:
     assert isinstance(mosaic, cogeo_mosaic.backends.stac.STACBackend)
 
 # In Memory (write)
@@ -112,45 +114,30 @@ from cogeo_mosaic.backends.stac import STACBackend
 
 
 geojson = {
-  "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": {},
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              30.810813903808594,
-              29.454247067148533
-            ],
-            [
-              30.88600158691406,
-              29.454247067148533
-            ],
-            [
-              30.88600158691406,
-              29.51879923863822
-            ],
-            [
-              30.810813903808594,
-              29.51879923863822
-            ],
-            [
-              30.810813903808594,
-              29.454247067148533
-            ]
-          ]
-        ]
-      }
-    }
-  ]
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [30.810813903808594, 29.454247067148533],
+                        [30.88600158691406, 29.454247067148533],
+                        [30.88600158691406, 29.51879923863822],
+                        [30.810813903808594, 29.51879923863822],
+                        [30.810813903808594, 29.454247067148533],
+                    ]
+                ],
+            },
+        }
+    ],
 }
 
 
-date_min="2019-01-01"
-date_max="2019-12-11"
+date_min = "2019-01-01"
+date_max = "2019-12-11"
 
 start = datetime.datetime.strptime(date_min, "%Y-%m-%d").strftime("%Y-%m-%dT00:00:00Z")
 end = datetime.datetime.strptime(date_max, "%Y-%m-%d").strftime("%Y-%m-%dT23:59:59Z")
@@ -158,17 +145,13 @@ end = datetime.datetime.strptime(date_max, "%Y-%m-%d").strftime("%Y-%m-%dT23:59:
 query = {
     "collections": ["sentinel-s2-l2a-cogs"],
     "datetime": f"{start}/{end}",
-    "query": {
-        "eo:cloud_cover": {
-            "lt": 5
-        }
-    },
+    "query": {"eo:cloud_cover": {"lt": 5}},
     "intersects": geojson["features"][0]["geometry"],
     "limit": 1000,
     "fields": {
-      'include': ['id', 'properties.datetime', 'properties.data_coverage'],
-      'exclude': ['assets']
-    }
+        "include": ["id", "properties.datetime", "properties.data_coverage"],
+        "exclude": ["assets"],
+    },
 }
 
 with STACBackend(
@@ -192,7 +175,9 @@ with STACBackend(
     minzoom=8,
     maxzoom=12,
     mosaic_options={
-        "tilematrixset": morecantile.tms.get("WebMercatorQuad"),  # This is Optional and will be set by default to `WebMercatorQuad` TMS
+        "tilematrixset": morecantile.tms.get(
+            "WebMercatorQuad"
+        ),  # This is Optional and will be set by default to `WebMercatorQuad` TMS
         "minzoom": 8,
         "maxzoom": 14,
     },
