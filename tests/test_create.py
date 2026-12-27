@@ -114,6 +114,29 @@ def test_mosaic_create():
     assert not mosaic.tiles == mosaic_content["tiles"]
 
 
+def test_mosaic_create_multipolygon():
+    """Keep disjoint parts of one asset together in the spatial index."""
+    west = [(-80, 10), (-70, 10), (-70, 20), (-80, 20), (-80, 10)]
+    east = [(55, 10), (65, 10), (65, 20), (55, 20), (55, 10)]
+    multi = {
+        "type": "Feature",
+        "geometry": {"type": "MultiPolygon", "coordinates": [[west], [east]]},
+        "properties": {"path": "multi.tif"},
+    }
+    single = {
+        "type": "Feature",
+        "geometry": {"type": "Polygon", "coordinates": [west]},
+        "properties": {"path": "west.tif"},
+    }
+
+    mosaic = MosaicJSON.from_features([multi], minzoom=3, maxzoom=4)
+    assert mosaic.bounds == (-80, 10, 65, 20)
+    assert mosaic.tiles == {"032": ["multi.tif"], "123": ["multi.tif"]}
+
+    mosaic = MosaicJSON.from_features([multi, single], minzoom=3, maxzoom=4)
+    assert mosaic.tiles == {"032": ["multi.tif", "west.tif"], "123": ["multi.tif"]}
+
+
 def test_mosaic_create_tms():
     """Create mosaic with TMS"""
     assets = [asset1, asset2]

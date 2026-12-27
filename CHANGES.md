@@ -1,5 +1,7 @@
 ## Unreleased
 
+* fix: preserve MultiPolygon footprints when creating mosaics (#239)
+
 ## 9.2.0 (2026-06-18)
 
 * feat: switch to httpx2
