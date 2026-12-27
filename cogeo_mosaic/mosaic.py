@@ -11,7 +11,8 @@ import click
 import morecantile
 from pydantic import BaseModel, Field, field_validator, model_validator
 from rio_tiler.types import BBox
-from shapely import linearrings, polygons, total_bounds
+from shapely import polygons, total_bounds
+from shapely.geometry import MultiPolygon, Polygon, shape
 from shapely.strtree import STRtree
 from supermorecado import burnTiles
 
@@ -29,7 +30,7 @@ def default_accessor(feature: Dict) -> str:
 def default_filter(
     tile: morecantile.Tile,
     dataset: Sequence[Dict],
-    geoms: Sequence[polygons],
+    geoms: Sequence[Polygon | MultiPolygon],
     minimum_tile_cover: float = None,
     tile_cover_sort: bool = False,
     maximum_items_per_tile: Optional[int] = None,
@@ -158,9 +159,7 @@ class MosaicJSON(BaseModel, validate_assignment=True):
         if not quiet:
             click.echo(f"Get quadkey list for zoom: {quadkey_zoom}", err=True)
 
-        dataset_geoms = polygons(
-            [linearrings(feat["geometry"]["coordinates"][0]) for feat in features]
-        )
+        dataset_geoms = [shape(feat["geometry"]) for feat in features]
 
         bounds = tuple(total_bounds(dataset_geoms))
 
