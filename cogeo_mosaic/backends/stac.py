@@ -1,9 +1,9 @@
 """cogeo-mosaic STAC backend."""
 
 import json
-import os
 from collections.abc import Sequence
 from threading import Lock
+from urllib.parse import urlsplit
 
 import attr
 import httpx2 as httpx
@@ -30,13 +30,11 @@ def default_stac_accessor(feature: dict):
 
     link = list(filter(lambda link: link["rel"] == "root", feature["links"]))
     if link:
-        return os.path.join(
-            link[0]["href"],
-            "collections",
-            feature["collection"],
-            "items",
-            feature["id"],
-        )
+        root = urlsplit(link[0]["href"])
+        path = f"collections/{feature['collection']}/items/{feature['id']}"
+        if root.path:
+            path = f"{root.path.rstrip('/')}/{path}"
+        return root._replace(path=path).geturl()
 
     # Fall back to the item ID
     return feature["id"]
