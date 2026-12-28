@@ -135,6 +135,24 @@ def test_mosaic_create_tms():
     assert mosaic.tilematrixset.id == "WGS84WorldEquidistantCylindrical"
 
 
+@pytest.mark.parametrize(
+    "prefix", [r"C:\queue\data", "s3://bucket/[raw]", "https://example.org/a+b"]
+)
+def test_mosaic_literal_asset_prefix(prefix):
+    """Treat local paths and URLs as literal prefixes."""
+    ring = [(-80, 10), (-70, 10), (-70, 20), (-80, 20), (-80, 10)]
+    feature = {
+        "type": "Feature",
+        "geometry": {"type": "Polygon", "coordinates": [ring]},
+        "properties": {"path": f"{prefix}/scene.tif"},
+    }
+
+    mosaic = MosaicJSON.from_features(
+        [feature], minzoom=3, maxzoom=4, asset_prefix=prefix
+    )
+    assert mosaic.tiles == {"032": ["/scene.tif"]}
+
+
 def test_mosaic_create_additional_metadata():
     """add metadata info to"""
     assets = [asset1, asset2]
@@ -156,7 +174,7 @@ def test_mosaic_create_additional_metadata():
     assert mosaic.asset_prefix == basepath
     assert mosaic.data_type == "uint16"
     assert mosaic.layers["true-color"]
-    assert mosaic.tiles["0302301"] == ["/cog1.tif", "/cog2.tif"]
+    assert [basepath + asset for asset in mosaic.tiles["0302301"]] == assets
 
 
 @pytest.mark.skipif(

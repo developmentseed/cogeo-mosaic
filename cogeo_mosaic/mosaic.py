@@ -1,7 +1,6 @@
 """cogeo_mosaic.mosaic MosaicJSON models and helper functions."""
 
 import os
-import re
 import sys
 import warnings
 from contextlib import ExitStack
@@ -235,10 +234,7 @@ class MosaicJSON(BaseModel, validate_assignment=True):
                         assets = [accessor(f) for f in dataset]
                         if asset_prefix:
                             assets = [
-                                re.sub(rf"^{asset_prefix}", "", asset)
-                                if asset.startswith(asset_prefix)
-                                else asset
-                                for asset in assets
+                                asset.removeprefix(asset_prefix) for asset in assets
                             ]
 
                         mosaic_definition["tiles"][quadkey] = assets
