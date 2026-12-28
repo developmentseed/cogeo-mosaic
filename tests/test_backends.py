@@ -878,6 +878,32 @@ def test_stac_search(post):
     post.reset_mock()
 
 
+def test_stac_accessor_root_url():
+    """Append the item path before the root URL's query and fragment."""
+    feature = {
+        "type": "Feature",
+        "id": "scene",
+        "collection": "imagery",
+        "links": [{"rel": "root", "href": "https://example.org/stac/?v=1#data"}],
+    }
+    assert (
+        stac_accessor(feature)
+        == "https://example.org/stac/collections/imagery/items/scene?v=1#data"
+    )
+
+
+@pytest.mark.parametrize("suffix", ["?v=1", "#data", "?v=1#data"])
+def test_stac_accessor_relative_root(suffix):
+    """Keep the item URL relative when the root has no path or authority."""
+    feature = {
+        "type": "Feature",
+        "id": "scene",
+        "collection": "imagery",
+        "links": [{"rel": "root", "href": suffix}],
+    }
+    assert stac_accessor(feature) == f"collections/imagery/items/scene{suffix}"
+
+
 def test_stac_accessor():
     """Test stac_accessor."""
     # First return the `self` link
